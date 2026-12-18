@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="mone.win — Contacts. Le site est en construction.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Contacter l’équipe mone.win.">
+  <meta name="theme-color" content="#f4f6f8">
   <title>Contact — mone.win</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Cpath d='M7 24V9l9 7 9-7v15' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -15,34 +15,33 @@
       <div class="conteneur entete-interieur">
         <a class="logo" href="index.html">mone.win</a>
         <nav class="navigation" aria-label="Navigation principale">
-          <a href="index.html">Accueil</a>
-          <a href="contact.html" aria-current="page">Contact</a>
+          <a class="navigation-lien" href="index.html">Accueil</a>
+          <a class="bouton bouton--petit" href="contact.html" aria-current="page">Nous contacter</a>
         </nav>
       </div>
     </header>
 
     <main class="principal">
-      <div class="conteneur">
-        <h1>Contact</h1>
-        <p class="description">
-          Le site est en construction. En attendant l'ouverture,
-          vous pouvez nous écrire aux adresses suivantes.
-        </p>
+      <div class="conteneur contact-layout">
+        <div class="contact-intro">
+          <h1>Une question ? Écrivons-nous.</h1>
+          <p class="description">
+            Choisissez la bonne adresse et notre équipe vous répondra dès que possible.
+          </p>
+        </div>
 
-        <ul class="contacts">
-          <li>
-            <span class="contact-objet">Question générale</span>
-            <a class="contact-adresse" href="mailto:contact@mone.win">contact@mone.win</a>
-          </li>
-          <li>
+        <div class="contacts" aria-label="Adresses de contact">
+          <a class="contact-carte" href="mailto:contact@mone.win">
+            <span class="contact-objet">Questions générales</span>
+            <span class="contact-adresse">contact@mone.win</span>
+            <span class="fleche" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-carte" href="mailto:support@mone.win">
             <span class="contact-objet">Assistance</span>
-            <a class="contact-adresse" href="mailto:support@mone.win">support@mone.win</a>
-          </li>
-          <li>
-            <span class="contact-objet">Example</span>
-            <a class="contact-adresse" href="mailto:example@mone.win">example@mone.win</a>
-          </li>
-        </ul>
+            <span class="contact-adresse">support@mone.win</span>
+            <span class="fleche" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </main>
 
