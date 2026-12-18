@@ -1,10 +1,11 @@
 :root {
-  --fond: #f4f4f1;
+  --fond: #ffffff;
   --encre: #111111;
-  --texte: #3a3a38;
-  --attenue: #7a7a75;
-  --trait: #d4d4ce;
-  --marge: clamp(20px, 4vw, 56px);
+  --texte: #374151;
+  --attenue: #6b7280;
+  --trait: #e5e7eb;
+  --accent: #1d4ed8;
+  --largeur: 960px;
 }
 
 *,
@@ -20,7 +21,8 @@ html {
 
 body {
   margin: 0;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
   color: var(--texte);
   background: var(--fond);
   -webkit-font-smoothing: antialiased;
@@ -28,32 +30,42 @@ body {
 }
 
 ::selection {
-  background: var(--encre);
-  color: var(--fond);
+  background: #111111;
+  color: #ffffff;
 }
 
-.cadre {
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 32px);
+}
+
+.page {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 0 var(--marge);
 }
 
 /* En-tête */
 
 .entete {
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete-interieur {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--trait);
+  padding-top: 22px;
+  padding-bottom: 22px;
 }
 
 .logo {
   color: var(--encre);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -68,76 +80,121 @@ body {
   color: var(--attenue);
   font-size: 14px;
   text-decoration: none;
-  padding-bottom: 3px;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .navigation a:hover,
 .navigation a[aria-current="page"] {
   color: var(--encre);
-  border-bottom-color: var(--encre);
 }
 
 .logo:focus-visible,
-.navigation a:focus-visible {
-  outline: 2px solid var(--encre);
-  outline-offset: 4px;
+.navigation a:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* Contenu */
 
 .principal {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(48px, 8vh, 110px) 0;
+  align-items: center;
+  padding: clamp(56px, 10vh, 120px) 0;
 }
 
 h1 {
   margin: 0;
   color: var(--encre);
-  font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: clamp(2.5rem, 8.8vw, 8.75rem);
-  font-weight: 400;
-  line-height: 1.02;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
 .description {
-  max-width: 44ch;
-  margin: clamp(30px, 5vh, 52px) 0 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--trait);
+  max-width: 54ch;
+  margin: 20px 0 0;
   color: var(--texte);
-  font-size: clamp(16px, 1.4vw, 19px);
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.lien-secondaire {
+  margin: 28px 0 0;
+  font-size: 15px;
+  color: var(--attenue);
+}
+
+.lien-secondaire a {
+  color: var(--encre);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.lien-secondaire a:hover {
+  color: var(--accent);
+}
+
+/* Liste de contacts */
+
+.contacts {
+  max-width: 620px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--trait);
+}
+
+.contacts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.contact-objet {
+  color: var(--attenue);
+  font-size: 14px;
+}
+
+.contact-adresse {
+  color: var(--encre);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-adresse:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Pied de page */
 
 .pied {
+  border-top: 1px solid var(--trait);
+}
+
+.pied-interieur {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 24px;
-  padding: 20px 0;
-  border-top: 1px solid var(--trait);
+  gap: 6px 24px;
+  padding-top: 20px;
+  padding-bottom: 20px;
   color: var(--attenue);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  .entete {
-    padding: 18px 0;
-  }
-
-  .navigation {
-    gap: 20px;
-  }
-
-  .pied {
-    padding: 16px 0;
+@media (max-width: 480px) {
+  .contacts li {
+    flex-direction: column;
+    gap: 4px;
   }
 }
 
